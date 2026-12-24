@@ -1,14 +1,16 @@
 import Countdown from "./lib/countDown-ts";
-const Swiper = require("swiper");
+// Load the browser bundle separately because Webpack 4 cannot parse modern ESM.
+require("file-loader?name=swiper-12.1.2.min.js!swiper/swiper-bundle.min.js");
+declare const Swiper: new (selector: string, options: object) => object;
 const WOW = require("wowjs");
 const Blazy = require("blazy");
-import "../node_modules/swiper/css/swiper.css";
+import "../node_modules/swiper/swiper-bundle.css";
 import "./scss/index.scss";
 import "./scss/lib/countDown.scss";
 
 (window as any).global = window;
 
-new Swiper.default(".swiper0-container", {
+new Swiper(".swiper0-container", {
   loop: true,
   autoHeight: true,
   autoplay: {
@@ -24,9 +26,9 @@ new Swiper.default(".swiper0-container", {
     prevEl: ".swiper0-button-prev"
   }
 });
-new Swiper.default(".swiper1-container", {
+new Swiper(".swiper1-container", {
   loop: true,
-  utoHeight: false,
+  autoHeight: false,
   autoplay: {
     delay: 5000
   },
